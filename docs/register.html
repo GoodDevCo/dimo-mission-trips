@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register - DIMO Honduras 2027</title><link rel="stylesheet" href="style.css"><script src="config.js"></script></head><body>
+<header><h1>DIMO</h1><p>Register for Honduras, March 7-12, 2027</p></header>
+<nav><a href="index.html">Trip Info</a><a href="register.html">Register</a><a href="support-letters.html">Support Letters</a></nav>
+<main>
+<section class="card"><h2>Step 1: Sign up</h2>
+<p>Fill out the form below and tap Submit. <span class="small">Form not showing? <a id="formlink" href="#" target="_blank" rel="noopener">Open it in a new tab</a>.</span></p>
+<iframe id="regform" title="DIMO registration form" loading="lazy">Loading...</iframe></section>
+<section class="card" id="pay"><h2>Step 2: Pay your $100 deposit</h2>
+<p>Your spot is held once your deposit is paid. The $1,550 balance is due February 15, 2027.</p>
+<p><a class="btn" data-pay="deposit" href="#">Pay $100 deposit</a><a class="btn alt" data-pay="balance" href="#">Pay $1,550 balance</a></p>
+<h2>Step 3: Come to an info meeting</h2>
+<p>Tue Dec 15, 2026 &middot; Fri Jan 15, 2027 &middot; Mon Feb 15, 2027 (times to be announced)<br>
+Discovery Church, 811 West Sand Lake Road, Orlando, FL 32809 &middot;
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Discovery+Church+811+West+Sand+Lake+Road+Orlando+FL+32809" target="_blank" rel="noopener">Map</a></p>
+<p>Next: <a href="support-letters.html">send support letters</a> to friends and family.</p></section>
+<p class="small" data-contact></p>
+</main>
+<script>
+var f=document.getElementById("regform"),loads=0;
+f.src=DIMO.registerForm+"?embedded=true";document.getElementById("formlink").href=DIMO.registerForm;
+// Google Forms can't tell us about the submit; the 2nd iframe load is the "response recorded" page.
+f.onload=function(){if(++loads===2)document.getElementById("pay").scrollIntoView({behavior:"smooth"});};
+</script></body></html>

@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support Letters - DIMO Honduras 2027</title><link rel="stylesheet" href="style.css"><script src="config.js"></script><script src="letters.js"></script></head><body>
+<header><h1>DIMO</h1><p>Support letters</p></header>
+<nav><a href="index.html">Trip Info</a><a href="register.html">Register</a><a href="support-letters.html">Support Letters</a></nav>
+<main>
+<section class="card"><h2>What's a support letter?</h2>
+<p>Most of us don't pay for a trip like this alone. A support letter is a short, personal note to friends, family, coworkers, and your church telling them where you're going and why, and inviting them to pray and give toward your $1,650.</p>
+<p><b>Tips:</b> send to 20-30 people, personalize the first line, swap in your own "why", and follow up kindly after a week or two.</p>
+<p>Pick a letter below. Tap your email app to open it ready to go, add your recipients, edit the [brackets], and send. More templates from Dom are coming soon.</p></section>
+<section class="card" id="letters"><h2>Templates</h2></section>
+</main>
+<script>
+var box=document.getElementById("letters"),enc=encodeURIComponent;
+LETTERS.forEach(function(L,i){
+  var s=enc(L.subject),b=enc(L.body),d=document.createElement("div");d.className="letter";
+  var file=URL.createObjectURL(new Blob(["Subject: "+L.subject+"\n\n"+L.body],{type:"text/plain"}));
+  d.innerHTML="<h3></h3><p class='small'></p><pre></pre><p>"+
+   "<a class='btn' href='mailto:?subject="+s+"&body="+b+"'>Email app</a>"+
+   "<a class='btn alt' target='_blank' rel='noopener' href='https://mail.google.com/mail/?view=cm&fs=1&su="+s+"&body="+b+"'>Gmail</a>"+
+   "<a class='btn alt' target='_blank' rel='noopener' href='https://outlook.office.com/mail/deeplink/compose?subject="+s+"&body="+b+"'>Outlook</a>"+
+   "<a class='btn alt' download='DIMO-letter-"+(i+1)+".txt' href='"+file+"'>Download</a></p>";
+  d.querySelector("h3").textContent=(i+1)+". "+L.title;
+  d.querySelector(".small").textContent="Subject: "+L.subject;
+  d.querySelector("pre").textContent=L.body;
+  box.appendChild(d);
+});
+</script>
+<p class="small" data-contact style="text-align:center"></p>
+</body></html>
